@@ -8,6 +8,7 @@ describe Scanner do
   subject { described_class.new(directory) }
 
   describe "#initialize" do
+<<<<<<< HEAD
     context "when given no arguments" do
       subject { described_class }
 
@@ -128,6 +129,14 @@ describe Scanner do
       it "must set #config to a default empty Configuration" do
         expect(subject.config).to be_kind_of(Configuration)
         expect(subject.config.ignore).to be_empty
+      end
+    end
+
+    context "when given a non-lock file as gemfile_lock" do
+      it "should raise InvalidGemfileLock" do
+        expect {
+          described_class.new(directory, 'Gemfile')
+        }.to raise_error(Scanner::InvalidGemfileLock,/is not a valid Gemfile\.lock/)
       end
     end
   end
